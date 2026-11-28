@@ -60,7 +60,7 @@ export default function ProjectCard({ project, index }) {
       id={`project-${index}`}
       className={`group transition-all duration-500 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
-      <div className="bg-[#111111] rounded-xl p-8 border border-[#222222] hover:border-[#3ECF8E]/50 hover:bg-[#1A1A1A] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/30">
+      <div className="bg-white rounded-xl p-8 border border-[#D9D6C6] hover:border-[#111111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
         
         <div className="mb-8">
           <ImageCarousel images={project.images} />
@@ -68,10 +68,10 @@ export default function ProjectCard({ project, index }) {
 
         <div className="space-y-5">
           <div>
-            <h3 className="text-2xl font-bold text-[#EAEAEA] mb-2">
+            <h3 className="text-2xl font-bold text-[#111111] mb-2">
               {project.title}
             </h3>
-            <p className="text-[#A1A1AA] text-base">
+            <p className="text-[#55554F] text-base">
               {description}
             </p>
           </div>
@@ -80,16 +80,16 @@ export default function ProjectCard({ project, index }) {
             <div className="space-y-2">
               {features.slice(0, 4).map((feature, idx) => (
                 <div key={idx} className="flex items-start gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3ECF8E] mt-2 flex-shrink-0" />
-                  <span className="text-[#A1A1AA] text-sm leading-relaxed">{feature}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F3F1E6] mt-2 flex-shrink-0" />
+                  <span className="text-[#55554F] text-sm leading-relaxed">{feature}</span>
                 </div>
               ))}
             </div>
           )}
 
           {stack && (
-            <div className="pt-4 border-t border-[#1F1F1F]">
-              <span className="text-xs text-[#6B7280] uppercase tracking-wider">Stack: {stack}</span>
+            <div className="pt-4 border-t border-[#E3E0D2]">
+              <span className="text-xs text-[#6B6B63] uppercase tracking-wider">Stack: {stack}</span>
             </div>
           )}
         </div>

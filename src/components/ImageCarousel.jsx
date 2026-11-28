@@ -14,7 +14,7 @@ export default function ImageCarousel({ images }) {
   if (!images || images.length === 0) return null
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-[#1A1A1A]">
+    <div className="relative overflow-hidden rounded-lg bg-[#ECEAE0]">
       <div 
         className="flex transition-transform duration-300 ease-out"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
@@ -35,18 +35,18 @@ export default function ImageCarousel({ images }) {
         <>
           <button
             onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-[#1A1A1A]/80 hover:bg-[#3ECF8E] rounded-full transition-all duration-200 hover:scale-110 group"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-white/90 hover:bg-[#FFD84A] rounded-full transition-all duration-200 hover:scale-110 group"
           >
-            <svg className="w-4 h-4 text-[#EAEAEA] group-hover:text-[#0B0B0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           
           <button
             onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-[#1A1A1A]/80 hover:bg-[#3ECF8E] rounded-full transition-all duration-200 hover:scale-110 group"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-white/90 hover:bg-[#FFD84A] rounded-full transition-all duration-200 hover:scale-110 group"
           >
-            <svg className="w-4 h-4 text-[#EAEAEA] group-hover:text-[#0B0B0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
@@ -57,7 +57,7 @@ export default function ImageCarousel({ images }) {
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
                 className={`h-1.5 rounded-full transition-all duration-200 ${
-                  idx === currentIndex ? 'bg-[#3ECF8E] w-6' : 'bg-[#1A1A1A]/50 w-1.5'
+                  idx === currentIndex ? 'bg-[#F3F1E6] w-6' : 'bg-white/70 w-1.5'
                 }`}
               />
             ))}
