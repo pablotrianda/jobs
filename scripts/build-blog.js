@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { marked } from 'marked'
 
-const SITE_URL = (process.env.SITE_URL || 'https://ptrianda.com').replace(/\/$/, '')
+const SITE_URL = (process.env.SITE_URL || 'https://www.ptrianda.com').replace(/\/$/, '')
 const SITE_NAME = 'ptrianda'
 const AUTHOR = 'Pablo Trianda'
 const ROOT = process.cwd()
@@ -106,6 +106,36 @@ function header() {
     </header>`
 }
 
+function analytics() {
+  return `<script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>`
+}
+
+function share(post, canonical) {
+  const url = encodeURIComponent(canonical)
+  const text = encodeURIComponent(post.title)
+
+  return `<div class="share">
+          <span>Compartir</span>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://wa.me/?text=${text}%20${url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?text=${text}&amp;url=${url}" target="_blank" rel="noopener noreferrer">X</a>
+          <button type="button" data-copy="${esc(canonical)}">Copiar link</button>
+        </div>
+        <script>
+          document.querySelectorAll('[data-copy]').forEach(function (button) {
+            button.addEventListener('click', function () {
+              navigator.clipboard.writeText(button.dataset.copy).then(function () {
+                button.textContent = '¡Copiado!'
+                setTimeout(function () { button.textContent = 'Copiar link' }, 2000)
+              }).catch(function () { window.prompt('Copiá el link:', button.dataset.copy) })
+            })
+          })
+        </script>`
+}
+
 function footer() {
   return `<footer class="site-footer">
       <div class="wrap">
@@ -153,9 +183,11 @@ function renderPost(post) {
         ${post.image ? `<img class="cover" src="${esc(post.image)}" alt="${esc(post.imageAlt || post.title)}" width="1200" height="675">` : ''}
         <div class="post-body">${post.html}</div>
         ${post.tags.length ? `<p class="tags">${post.tags.map((tag) => `<span>#${esc(tag)}</span>`).join(' ')}</p>` : ''}
+        ${share(post, canonical)}
       </article>
     </main>
     ${footer()}
+    ${analytics()}
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   </body>
 </html>
@@ -201,6 +233,7 @@ function renderIndex(posts) {
       </section>
     </main>
     ${footer()}
+    ${analytics()}
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   </body>
 </html>
@@ -224,7 +257,7 @@ nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px}
 nav .button{background:var(--text);color:#fff;padding:10px 20px;border-radius:999px}
 nav .button:hover{background:#2A2A2A;text-decoration:none}
-main{padding-top:64px;padding-bottom:96px}
+main{padding-top:64px;padding-bottom:128px}
 .eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin:0 0 16px}
 h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .lead{font-size:1.25rem;color:var(--muted);line-height:1.6;max-width:65ch;margin:0 0 40px}
@@ -247,6 +280,10 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .post-body pre code{background:none;padding:0;color:inherit}
 .post-body img{max-width:100%;height:auto;border-radius:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#6B6B63;font-size:.875rem}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.share span{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin-right:4px}
+.share a,.share button{font:inherit;font-size:.875rem;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{background:var(--yellow);border-color:var(--text);text-decoration:none}
 .blog-index{max-width:900px}
 .blog-index .lead{margin-bottom:56px}
 .posts{display:grid;gap:24px}

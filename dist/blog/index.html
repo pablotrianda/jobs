@@ -7,21 +7,21 @@
     <meta name="description" content="Notas sobre desarrollo de software, infraestructura y proyectos propios.">
     <meta name="author" content="Pablo Trianda">
     <meta name="theme-color" content="#FFD84A">
-    <link rel="canonical" href="https://ptrianda.com/blog">
+    <link rel="canonical" href="https://www.ptrianda.com/blog">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_AR">
     <meta property="og:site_name" content="ptrianda">
     <meta property="og:title" content="Blog | ptrianda">
     <meta property="og:description" content="Notas sobre desarrollo de software, infraestructura y proyectos propios.">
-    <meta property="og:url" content="https://ptrianda.com/blog">
-    <meta property="og:image" content="https://ptrianda.com/blog/img/infra-home-lab.jpg">
+    <meta property="og:url" content="https://www.ptrianda.com/blog">
+    <meta property="og:image" content="https://www.ptrianda.com/blog/img/infra-home-lab.jpg">
     <meta property="og:image:alt" content="Blog | ptrianda">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Blog | ptrianda">
     <meta name="twitter:description" content="Notas sobre desarrollo de software, infraestructura y proyectos propios.">
-    <meta name="twitter:image" content="https://ptrianda.com/blog/img/infra-home-lab.jpg">
+    <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/infra-home-lab.jpg">
     <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
     <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96">
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" sizes="180x180">
@@ -45,7 +45,7 @@ nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px}
 nav .button{background:var(--text);color:#fff;padding:10px 20px;border-radius:999px}
 nav .button:hover{background:#2A2A2A;text-decoration:none}
-main{padding-top:64px;padding-bottom:96px}
+main{padding-top:64px;padding-bottom:128px}
 .eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin:0 0 16px}
 h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .lead{font-size:1.25rem;color:var(--muted);line-height:1.6;max-width:65ch;margin:0 0 40px}
@@ -68,6 +68,10 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .post-body pre code{background:none;padding:0;color:inherit}
 .post-body img{max-width:100%;height:auto;border-radius:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#6B6B63;font-size:.875rem}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.share span{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin-right:4px}
+.share a,.share button{font:inherit;font-size:.875rem;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{background:var(--yellow);border-color:var(--text);text-decoration:none}
 .blog-index{max-width:900px}
 .blog-index .lead{margin-bottom:56px}
 .posts{display:grid;gap:24px}
@@ -122,6 +126,10 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
         <p><a href="mailto:pablotrianda@gmail.com">pablotrianda@gmail.com</a></p>
       </div>
     </footer>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Blog | ptrianda","description":"Notas sobre desarrollo de software, infraestructura y proyectos propios.","url":"https://ptrianda.com/blog","blogPost":[{"@type":"BlogPosting","headline":"Tres servidores, un mini PC y cero puertos abiertos: así armé mi homelab","url":"https://ptrianda.com/blog/infra-home-lab","datePublished":"2026-11-28"}]}</script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Blog | ptrianda","description":"Notas sobre desarrollo de software, infraestructura y proyectos propios.","url":"https://www.ptrianda.com/blog","blogPost":[{"@type":"BlogPosting","headline":"Tres servidores, un mini PC y cero puertos abiertos: así armé mi homelab","url":"https://www.ptrianda.com/blog/infra-home-lab","datePublished":"2026-11-28"}]}</script>
   </body>
 </html>

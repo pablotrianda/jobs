@@ -7,14 +7,14 @@
     <meta name="description" content="Cómo armé mi homelab sobre Proxmox con AdGuard, Vaultwarden, Uptime Kuma, n8n y Frigate, y cómo accedo desde afuera con Cloudflare Tunnel y Tailscale sin abrir puertos en el router.">
     <meta name="author" content="Pablo Trianda">
     <meta name="theme-color" content="#FFD84A">
-    <link rel="canonical" href="https://ptrianda.com/blog/infra-home-lab">
+    <link rel="canonical" href="https://www.ptrianda.com/blog/infra-home-lab">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="es_AR">
     <meta property="og:site_name" content="ptrianda">
     <meta property="og:title" content="Tres servidores, un mini PC y cero puertos abiertos: así armé mi homelab | ptrianda">
     <meta property="og:description" content="Cómo armé mi homelab sobre Proxmox con AdGuard, Vaultwarden, Uptime Kuma, n8n y Frigate, y cómo accedo desde afuera con Cloudflare Tunnel y Tailscale sin abrir puertos en el router.">
-    <meta property="og:url" content="https://ptrianda.com/blog/infra-home-lab">
-    <meta property="og:image" content="https://ptrianda.com/blog/img/infra-home-lab.jpg">
+    <meta property="og:url" content="https://www.ptrianda.com/blog/infra-home-lab">
+    <meta property="og:image" content="https://www.ptrianda.com/blog/img/infra-home-lab.jpg">
     <meta property="og:image:alt" content="Mini PC con servidores seguros">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
@@ -28,7 +28,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tres servidores, un mini PC y cero puertos abiertos: así armé mi homelab | ptrianda">
     <meta name="twitter:description" content="Cómo armé mi homelab sobre Proxmox con AdGuard, Vaultwarden, Uptime Kuma, n8n y Frigate, y cómo accedo desde afuera con Cloudflare Tunnel y Tailscale sin abrir puertos en el router.">
-    <meta name="twitter:image" content="https://ptrianda.com/blog/img/infra-home-lab.jpg">
+    <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/infra-home-lab.jpg">
     <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
     <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96">
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" sizes="180x180">
@@ -52,7 +52,7 @@ nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px}
 nav .button{background:var(--text);color:#fff;padding:10px 20px;border-radius:999px}
 nav .button:hover{background:#2A2A2A;text-decoration:none}
-main{padding-top:64px;padding-bottom:96px}
+main{padding-top:64px;padding-bottom:128px}
 .eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin:0 0 16px}
 h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .lead{font-size:1.25rem;color:var(--muted);line-height:1.6;max-width:65ch;margin:0 0 40px}
@@ -75,6 +75,10 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .post-body pre code{background:none;padding:0;color:inherit}
 .post-body img{max-width:100%;height:auto;border-radius:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#6B6B63;font-size:.875rem}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.share span{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin-right:4px}
+.share a,.share button{font:inherit;font-size:.875rem;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{background:var(--yellow);border-color:var(--text);text-decoration:none}
 .blog-index{max-width:900px}
 .blog-index .lead{margin-bottom:56px}
 .posts{display:grid;gap:24px}
@@ -157,6 +161,23 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 <p>#homelab #selfhosted #proxmox #devops #cloudflare</p>
 </div>
         <p class="tags"><span>#homelab</span> <span>#selfhosted</span> <span>#proxmox</span> <span>#devops</span> <span>#cloudflare</span></p>
+        <div class="share">
+          <span>Compartir</span>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ptrianda.com%2Fblog%2Finfra-home-lab" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://wa.me/?text=Tres%20servidores%2C%20un%20mini%20PC%20y%20cero%20puertos%20abiertos%3A%20as%C3%AD%20arm%C3%A9%20mi%20homelab%20https%3A%2F%2Fwww.ptrianda.com%2Fblog%2Finfra-home-lab" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?text=Tres%20servidores%2C%20un%20mini%20PC%20y%20cero%20puertos%20abiertos%3A%20as%C3%AD%20arm%C3%A9%20mi%20homelab&amp;url=https%3A%2F%2Fwww.ptrianda.com%2Fblog%2Finfra-home-lab" target="_blank" rel="noopener noreferrer">X</a>
+          <button type="button" data-copy="https://www.ptrianda.com/blog/infra-home-lab">Copiar link</button>
+        </div>
+        <script>
+          document.querySelectorAll('[data-copy]').forEach(function (button) {
+            button.addEventListener('click', function () {
+              navigator.clipboard.writeText(button.dataset.copy).then(function () {
+                button.textContent = '¡Copiado!'
+                setTimeout(function () { button.textContent = 'Copiar link' }, 2000)
+              }).catch(function () { window.prompt('Copiá el link:', button.dataset.copy) })
+            })
+          })
+        </script>
       </article>
     </main>
     <footer class="site-footer">
@@ -165,6 +186,10 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
         <p><a href="mailto:pablotrianda@gmail.com">pablotrianda@gmail.com</a></p>
       </div>
     </footer>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tres servidores, un mini PC y cero puertos abiertos: así armé mi homelab","description":"Cómo armé mi homelab sobre Proxmox con AdGuard, Vaultwarden, Uptime Kuma, n8n y Frigate, y cómo accedo desde afuera con Cloudflare Tunnel y Tailscale sin abrir puertos en el router.","image":["https://ptrianda.com/blog/img/infra-home-lab.jpg"],"datePublished":"2026-11-28","dateModified":"2026-11-28","author":{"@type":"Person","name":"Pablo Trianda","url":"https://ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ptrianda.com/blog/infra-home-lab"},"keywords":"homelab, selfhosted, proxmox, devops, cloudflare"}</script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tres servidores, un mini PC y cero puertos abiertos: así armé mi homelab","description":"Cómo armé mi homelab sobre Proxmox con AdGuard, Vaultwarden, Uptime Kuma, n8n y Frigate, y cómo accedo desde afuera con Cloudflare Tunnel y Tailscale sin abrir puertos en el router.","image":["https://www.ptrianda.com/blog/img/infra-home-lab.jpg"],"datePublished":"2026-11-28","dateModified":"2026-11-28","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/infra-home-lab"},"keywords":"homelab, selfhosted, proxmox, devops, cloudflare"}</script>
   </body>
 </html>
