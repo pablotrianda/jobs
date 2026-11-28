@@ -3,6 +3,7 @@ export default function Header() {
     { href: '#kairos', label: 'Producto' },
     { href: '#proyectos', label: 'Proyectos' },
     { href: '#proceso', label: 'Proceso' },
+    { href: '/blog', label: 'Blog' },
   ]
 
   return (
