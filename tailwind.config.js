@@ -7,12 +7,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        primary: '#3ECF8E',
-        'primary-hover': '#34B67A',
-        'primary-active': '#2DA56D',
+        primary: '#FFD84A',
+        'primary-hover': '#F5C92B',
+        'primary-active': '#E8B91A',
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',

@@ -3,52 +3,57 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0B0B0B;
-  --bg-secondary: #111111;
-  --bg-elevated: #1A1A1A;
+  --bg-primary: #FBFAF5;
+  --bg-secondary: #F3F1E6;
+  --bg-elevated: #FFFFFF;
 
-  --text-primary: #EAEAEA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #6B7280;
+  --text-primary: #111111;
+  --text-secondary: #55554F;
+  --text-muted: #6B6B63;
 
-  --color-primary: #3ECF8E;
-  --color-primary-hover: #34B67A;
-  --color-primary-active: #2DA56D;
-  --color-primary-soft: rgba(62, 207, 142, 0.1);
+  --color-primary: #FFD84A;
+  --color-primary-hover: #F5C92B;
+  --color-primary-active: #E8B91A;
+  --color-primary-soft: rgba(255, 216, 74, 0.25);
 
-  --border: #222222;
-  --divider: #1F1F1F;
+  --border: #D9D6C6;
+  --divider: #E3E0D2;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1, h2, h3 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
 ::selection {
   background-color: var(--color-primary);
-  color: #0B0B0B;
+  color: #111111;
 }
 
 @layer utilities {
   .bg-primary { background-color: var(--bg-primary); }
   .bg-secondary { background-color: var(--bg-secondary); }
   .bg-elevated { background-color: var(--bg-elevated); }
-  
+
   .text-primary { color: var(--text-primary); }
   .text-secondary { color: var(--text-secondary); }
   .text-muted { color: var(--text-muted); }
-  
+
   .border-custom { border-color: var(--border); }
   .divider { border-color: var(--divider); }
-  
+
   .bg-primary-custom { background-color: var(--color-primary); }
   .bg-primary-hover { background-color: var(--color-primary-hover); }
   .text-primary-custom { color: var(--color-primary); }

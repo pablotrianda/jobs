@@ -42,27 +42,27 @@ export default function Kairos() {
   }, [])
 
   return (
-    <section id="kairos" className="py-32 px-6 md:px-12 lg:px-24 bg-[#111111] border-t border-[#1A1A1A]">
+    <section id="kairos" className="py-32 px-6 md:px-12 lg:px-24 bg-[#F3F1E6] border-t border-[#D9D6C6]">
       <div className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
         
         <div className="flex items-center gap-3 mb-5">
-          <h2 className="text-sm font-semibold tracking-wider uppercase text-[#6B7280]">
+          <h2 className="text-sm font-semibold tracking-wider uppercase text-[#6B6B63]">
             Producto
           </h2>
         </div>
 
-        <p className="text-3xl md:text-4xl font-bold text-[#EAEAEA] mb-6 max-w-2xl">
+        <p className="text-3xl md:text-4xl font-bold text-[#111111] mb-6 max-w-2xl">
           La gestión de tu consultorio, simplificada
         </p>
 
-        <p className="text-xl text-[#A1A1AA] mb-12 max-w-2xl leading-relaxed">
+        <p className="text-xl text-[#55554F] mb-12 max-w-2xl leading-relaxed">
           Kairos es una plataforma SaaS de gestión médica que permite a consultorios 
           y clínicas gestionar turnos, pacientes e historias clínicas de forma eficiente.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="order-2 lg:order-1">
-            <div className="bg-[#0B0B0B] rounded-xl p-8 border border-[#222222] hover:border-[#3ECF8E]/50 hover:bg-[#1A1A1A] transition-all duration-300">
+            <div className="bg-white rounded-xl p-8 border border-[#D9D6C6] hover:border-[#111111] transition-all duration-300">
               <div className="mb-8">
                 <ImageCarousel images={kairosImages} />
               </div>
@@ -70,14 +70,14 @@ export default function Kairos() {
               <div className="space-y-4">
                 {features.map((feature, idx) => (
                   <div key={idx} className="flex items-start gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3ECF8E] mt-2 flex-shrink-0" />
-                    <span className="text-[#A1A1AA] text-sm">{feature}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F3F1E6] mt-2 flex-shrink-0" />
+                    <span className="text-[#55554F] text-sm">{feature}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#1F1F1F]">
-                <span className="text-xs text-[#6B7280] uppercase tracking-wider">
+              <div className="mt-8 pt-6 border-t border-[#E3E0D2]">
+                <span className="text-xs text-[#6B6B63] uppercase tracking-wider">
                   Stack: React • Node.js • PostgreSQL
                 </span>
               </div>
@@ -87,14 +87,14 @@ export default function Kairos() {
           <div className="order-1 lg:order-2 lg:sticky lg:top-32">
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-[#EAEAEA] mb-4">
+                <h3 className="text-lg font-semibold text-[#111111] mb-4">
                   ¿Para quién es?
                 </h3>
                 <ul className="space-y-3">
                   {['Consultorios individuales', 'Clínicas medianas', 'Redes de salud'].map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-[#A1A1AA]">
-                      <span className="w-5 h-5 rounded-full bg-[#1A1A1A] flex items-center justify-center">
-                        <svg className="w-3 h-3 text-[#3ECF8E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={idx} className="flex items-center gap-3 text-[#55554F]">
+                      <span className="w-5 h-5 rounded-full bg-[#FFD84A] flex items-center justify-center">
+                        <svg className="w-3 h-3 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                       </span>
@@ -105,14 +105,14 @@ export default function Kairos() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-[#EAEAEA] mb-4">
+                <h3 className="text-lg font-semibold text-[#111111] mb-4">
                   Beneficios clave
                 </h3>
                 <ul className="space-y-3">
                   {['Menos faltantes con recordatorios', 'Más pacientes con agenda 24/7', 'Imagen profesional'].map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-[#A1A1AA]">
-                      <span className="w-5 h-5 rounded-full bg-[#1A1A1A] flex items-center justify-center">
-                        <svg className="w-3 h-3 text-[#3ECF8E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={idx} className="flex items-center gap-3 text-[#55554F]">
+                      <span className="w-5 h-5 rounded-full bg-[#FFD84A] flex items-center justify-center">
+                        <svg className="w-3 h-3 text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                       </span>
@@ -126,7 +126,7 @@ export default function Kairos() {
                 href="https://www.kairosagenda.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#EAEAEA] bg-[#1A1A1A] border border-[#222222] rounded-full hover:border-[#3ECF8E] hover:text-[#3ECF8E] transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#111111] bg-transparent border-2 border-[#111111] rounded-full hover:bg-[#FFD84A] transition-all duration-300 hover:-translate-y-0.5"
               >
                 Ver más
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
