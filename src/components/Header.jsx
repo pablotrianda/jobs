@@ -15,7 +15,7 @@ export default function Header() {
         </a>
         <nav className="flex items-center gap-8 text-sm font-medium text-[#111111]">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="hidden md:inline hover:underline decoration-[#FFD84A] decoration-2 underline-offset-4">
+            <a key={l.href} href={l.href} className={`${l.label === 'Blog' ? 'inline' : 'hidden md:inline'} hover:underline decoration-[#FFD84A] decoration-2 underline-offset-4`}>
               {l.label}
             </a>
           ))}

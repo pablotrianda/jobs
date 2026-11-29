@@ -43,8 +43,8 @@ export default function Contact() {
           Escribime
         </a>
 
-        <footer className="mt-24 pt-8 border-t border-[#2A2A2A]">
-          <p className="text-sm text-[#A8A89F]">
+        <footer className="mt-16 pt-6 border-t border-[#2A2A2A]">
+          <p className="text-xs text-[#A8A89F]">
             © {new Date().getFullYear()} ptrianda · Kerux. Desarrollo de software a medida. · <a href="/blog" className="underline decoration-[#FFD84A] decoration-2 underline-offset-4 hover:text-white">Blog</a>
           </p>
         </footer>

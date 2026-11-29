@@ -45,7 +45,7 @@ nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px}
 nav .button{background:var(--text);color:#fff;padding:10px 20px;border-radius:999px}
 nav .button:hover{background:#2A2A2A;text-decoration:none}
-main{padding-top:64px;padding-bottom:128px}
+main{padding-top:64px;padding-bottom:160px}
 .eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin:0 0 16px}
 h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .lead{font-size:1.25rem;color:var(--muted);line-height:1.6;max-width:65ch;margin:0 0 40px}
@@ -68,7 +68,7 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .post-body pre code{background:none;padding:0;color:inherit}
 .post-body img{max-width:100%;height:auto;border-radius:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#6B6B63;font-size:.875rem}
-.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px;margin-bottom:24px}
 .share span{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B63;margin-right:4px}
 .share a,.share button{font:inherit;font-size:.875rem;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);text-decoration:none;cursor:pointer}
 .share a:hover,.share button:hover{background:var(--yellow);border-color:var(--text);text-decoration:none}
@@ -83,12 +83,13 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 .card h2{font-size:1.5rem;margin:0 0 12px}
 .card p{color:var(--muted);line-height:1.6;margin:0 0 20px}
 .more{font-size:.875rem;font-weight:600}
-.site-footer{background:var(--text);color:#C9C9C0;padding:48px 0;font-size:.875rem}
-.site-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.site-footer{border-top:1px solid var(--line);padding:28px 0;font-size:.8125rem;color:#6B6B63}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .site-footer p{margin:0}
-.site-footer a{color:#C9C9C0}
+.site-footer a{color:#55554F;text-decoration:none}
+.site-footer a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
 @media(min-width:760px){.card{grid-template-columns:320px 1fr}.card img{height:100%;aspect-ratio:auto}}
-@media(max-width:640px){nav a:not(.button){display:none}main{padding-top:40px}.wrap{padding:0 20px}}
+@media(max-width:640px){nav a:not(.button):not(.nav-blog){display:none}main{padding-top:40px}.wrap{padding:0 20px}}
 </style>
   </head>
   <body>
@@ -97,7 +98,7 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
         <a href="/" class="logo" aria-label="ptrianda, inicio">ptri<br>anda<span class="dot"></span></a>
         <nav>
           <a href="/#proyectos">Proyectos</a>
-          <a href="/blog">Blog</a>
+          <a href="/blog" class="nav-blog">Blog</a>
           <a href="mailto:pablotrianda@gmail.com" class="button">Escribime</a>
         </nav>
       </div>
