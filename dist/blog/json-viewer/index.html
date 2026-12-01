@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos | ptrianda</title>
-    <meta name="description" content="Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
+    <meta name="description" content="Pestañas, vista dividida, filtro jq, modo vi, guardado con nombre y descarga a disco. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
     <meta name="author" content="Pablo Trianda">
     <meta name="theme-color" content="#FFD84A">
     <link rel="canonical" href="https://www.ptrianda.com/blog/json-viewer">
@@ -12,7 +12,7 @@
     <meta property="og:locale" content="es_AR">
     <meta property="og:site_name" content="ptrianda">
     <meta property="og:title" content="JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos | ptrianda">
-    <meta property="og:description" content="Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
+    <meta property="og:description" content="Pestañas, vista dividida, filtro jq, modo vi, guardado con nombre y descarga a disco. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
     <meta property="og:url" content="https://www.ptrianda.com/blog/json-viewer">
     <meta property="og:image" content="https://www.ptrianda.com/blog/img/json-viewer-jq.png">
     <meta property="og:image:alt" content="JSON Viewer con el filtro jq activo y el indicador vi en la barra de estado">
@@ -28,7 +28,7 @@
     <meta property="article:tag" content="frontend">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos | ptrianda">
-    <meta name="twitter:description" content="Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
+    <meta name="twitter:description" content="Pestañas, vista dividida, filtro jq, modo vi, guardado con nombre y descarga a disco. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
     <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/json-viewer-jq.png">
     <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
     <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96">
@@ -116,7 +116,7 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
         <a href="/blog" class="back">← Blog</a>
         <p class="eyebrow">30 de noviembre de 2026</p>
         <h1>JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos</h1>
-        <p class="lead">Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.</p>
+        <p class="lead">Pestañas, vista dividida, filtro jq, modo vi, guardado con nombre y descarga a disco. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.</p>
         <img class="cover" src="/blog/img/json-viewer-jq.png" alt="JSON Viewer con el filtro jq activo y el indicador vi en la barra de estado" width="1200" height="675">
         <div class="post-body"><p>Pegar un JSON en un visor online es cómodo hasta que el JSON tiene datos de un cliente, una respuesta de API con tokens o un log de producción.</p>
 <p>En ese momento aparece la pregunta incómoda: ¿a dónde se está subiendo esto?</p>
@@ -158,7 +158,8 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 <p>La vista dividida muestra dos archivos en la misma pantalla, cada uno con su editor y su árbol. Es útil para comparar una request con una response, un JSON viejo con uno nuevo o dos configuraciones parecidas.</p>
 <p>Cada panel tiene su propio selector de archivo. Si elegís en un panel el archivo que ya está en el otro, los paneles se intercambian para no duplicar el documento.</p>
 <h3>Persistencia local</h3>
-<p>Las pestañas, los nombres, la selección, el estado de la vista dividida y las opciones de configuración se guardan en <code>localStorage</code>. Al recargar la página, el espacio de trabajo sigue como lo dejaste.</p>
+<p>Las pestañas, el texto, la selección, el estado de la vista dividida y las opciones de configuración se guardan en <code>localStorage</code>. Al recargar la página, el espacio de trabajo sigue como lo dejaste.</p>
+<p>Los nombres se fijan al usar <strong>Guardar</strong>; hasta entonces la pestaña conserva el nombre automático. El texto, en cambio, se guarda solo mientras escribís.</p>
 <p>El resultado del parser no se guarda: se recalcula al cargar. Así se evita persistir datos derivados y se mantiene el almacenamiento más chico.</p>
 <h3>Atajos y diseño responsive</h3>
 <p>Además del formateo, hay atajos para limpiar el editor y copiar el JSON completo. En pantallas chicas los paneles se apilan y la vista dividida se oculta para priorizar el archivo activo.</p>
@@ -179,6 +180,8 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 <h2>El detalle de la privacidad</h2>
 <p>“Local” no significa mágico. El contenido se guarda sin cifrar en <code>localStorage</code>, así que en una computadora compartida otra persona con acceso al mismo navegador podría verlo. Para datos sensibles conviene limpiar el editor al terminar o usar un perfil de navegador separado.</p>
 <p>Dicho eso, la diferencia importante sigue siendo otra: el JSON no viaja a un servidor de terceros para poder verlo.</p>
+<h2>Actualización</h2>
+<p>Hay tres novedades desde la primera versión. Al entrar aparece una bienvenida con las instrucciones básicas y un enlace a <a href="https://ptrianda.com">ptrianda.com</a>; se descarta con “No volver a mostrar” o, directamente, cuando guardás el primer archivo. El botón <strong>Guardar</strong> ahora pide un nombre y persiste esa pestaña en <code>localStorage</code> con ese nombre. Y desde el mismo diálogo podés <strong>Descargar</strong> el documento como <code>&lt;nombre&gt;.json</code>: la descarga se arma en el navegador con un <code>Blob</code>, así que el JSON sigue sin pasar por ningún servidor.</p>
 <h2>Probalo</h2>
 <p>JSON Viewer está en <a href="https://json.ptrianda.com">json.ptrianda.com</a>. Es gratis, no requiere cuenta y no tiene límites de tamaño impuestos por un backend.</p>
 <p>Si lo usás para trabajar con APIs, logs o configuraciones, me interesa saber qué extrañás o qué mejorarías.</p>
@@ -214,6 +217,6 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos","description":"Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.","image":["https://www.ptrianda.com/blog/img/json-viewer-jq.png"],"datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/json-viewer"},"keywords":"json, herramientas, privacidad, react, typescript, frontend"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos","description":"Pestañas, vista dividida, filtro jq, modo vi, guardado con nombre y descarga a disco. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.","image":["https://www.ptrianda.com/blog/img/json-viewer-jq.png"],"datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/json-viewer"},"keywords":"json, herramientas, privacidad, react, typescript, frontend"}</script>
   </body>
 </html>

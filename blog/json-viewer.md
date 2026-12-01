@@ -1,6 +1,6 @@
 ---
 title: "JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos"
-description: "Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor."
+description: "Pestañas, vista dividida, filtro jq, modo vi, guardado con nombre y descarga a disco. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor."
 date: "2026-11-30"
 image: "/blog/img/json-viewer-jq.png"
 imageAlt: "JSON Viewer con el filtro jq activo y el indicador vi en la barra de estado"
@@ -79,7 +79,9 @@ Cada panel tiene su propio selector de archivo. Si elegís en un panel el archiv
 
 ### Persistencia local
 
-Las pestañas, los nombres, la selección, el estado de la vista dividida y las opciones de configuración se guardan en `localStorage`. Al recargar la página, el espacio de trabajo sigue como lo dejaste.
+Las pestañas, el texto, la selección, el estado de la vista dividida y las opciones de configuración se guardan en `localStorage`. Al recargar la página, el espacio de trabajo sigue como lo dejaste.
+
+Los nombres se fijan al usar **Guardar**; hasta entonces la pestaña conserva el nombre automático. El texto, en cambio, se guarda solo mientras escribís.
 
 El resultado del parser no se guarda: se recalcula al cargar. Así se evita persistir datos derivados y se mantiene el almacenamiento más chico.
 
@@ -109,6 +111,10 @@ Algunas decisiones que vale la pena destacar:
 “Local” no significa mágico. El contenido se guarda sin cifrar en `localStorage`, así que en una computadora compartida otra persona con acceso al mismo navegador podría verlo. Para datos sensibles conviene limpiar el editor al terminar o usar un perfil de navegador separado.
 
 Dicho eso, la diferencia importante sigue siendo otra: el JSON no viaja a un servidor de terceros para poder verlo.
+
+## Actualización
+
+Hay tres novedades desde la primera versión. Al entrar aparece una bienvenida con las instrucciones básicas y un enlace a [ptrianda.com](https://ptrianda.com); se descarta con “No volver a mostrar” o, directamente, cuando guardás el primer archivo. El botón **Guardar** ahora pide un nombre y persiste esa pestaña en `localStorage` con ese nombre. Y desde el mismo diálogo podés **Descargar** el documento como `<nombre>.json`: la descarga se arma en el navegador con un `Blob`, así que el JSON sigue sin pasar por ningún servidor.
 
 ## Probalo
 
