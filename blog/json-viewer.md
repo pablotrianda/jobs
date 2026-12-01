@@ -1,9 +1,9 @@
 ---
 title: "JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos"
-description: "Pestañas, vista dividida, árbol con JSONPath y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor."
+description: "Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor."
 date: "2026-11-30"
-image: "/blog/img/json-viewer.png"
-imageAlt: "Captura de JSON Viewer con dos archivos abiertos en vista dividida"
+image: "/blog/img/json-viewer-jq.png"
+imageAlt: "JSON Viewer con el filtro jq activo y el indicador vi en la barra de estado"
 tags: "json, herramientas, privacidad, react, typescript, frontend"
 ---
 
@@ -37,6 +37,34 @@ El árbol permite recorrer objetos y arrays, expandir y contraer nodos, y ver el
 
 Desde cada fila se puede copiar el valor, la estructura completa o la ruta. Para logs y respuestas grandes, eso ahorra bastante trabajo manual.
 
+### Filtro jq para el árbol
+
+El árbol alcanza para explorar, pero cuando el documento tiene cientos de nodos conviene preguntar en vez de buscar a mano. Con el filtro jq se escribe una expresión y el panel muestra solo el resultado:
+
+- `.users[] | select(.active)`
+- `[.users[].name]`
+- `.users | length`
+- `.users[] | select(.age > 30) | {nombre: .name}`
+- `keys`
+
+El filtro se evalúa en el navegador con un subconjunto de jq (`@elastic/micro-jq`): acceso a campos e índices, iteración, pipes, `select`, construcción de arrays y objetos, `keys`, `length` y comparaciones. No es jq completo; si la expresión usa algo que no soporta, el panel muestra el error en lugar de fallar en silencio.
+
+El motor se carga recién cuando escribís el primer filtro, así que el resto de la aplicación no paga ese peso. El resultado se recorre y se copia como cualquier otro nodo, con su propia ruta.
+
+### Modo vi, si venís de Vim
+
+El editor puede usar los atajos de Vim: `h`, `j`, `k`, `l`, `dd`, `ciw` y el resto del keymap de CodeMirror Vim. Al activarlo aparece un indicador `vi` en la barra de estado.
+
+Es una capa de teclado sobre el mismo editor: no cambia cómo se guarda ni cómo se valida el documento.
+
+### Configuración discreta
+
+El engranaje del encabezado abre dos opciones: **Modo vi** y **Filtro jq**.
+
+Las dos vienen apagadas. Hasta que las activás, la aplicación se comporta como antes. La elección se guarda con el resto del espacio de trabajo, así que sobrevive a la recarga y vale para todas las pestañas y paneles.
+
+![Configuración de JSON Viewer con las opciones de modo vi y filtro jq](/blog/img/json-viewer-settings.png)
+
 ### Pestañas independientes
 
 Cada pestaña conserva su propio texto, resultado del parser y nodo seleccionado. Se pueden crear, renombrar y cerrar sin perder el contenido de las demás.
@@ -51,7 +79,7 @@ Cada panel tiene su propio selector de archivo. Si elegís en un panel el archiv
 
 ### Persistencia local
 
-Las pestañas, los nombres, la selección y el estado de la vista dividida se guardan en `localStorage`. Al recargar la página, el espacio de trabajo sigue como lo dejaste.
+Las pestañas, los nombres, la selección, el estado de la vista dividida y las opciones de configuración se guardan en `localStorage`. Al recargar la página, el espacio de trabajo sigue como lo dejaste.
 
 El resultado del parser no se guarda: se recalcula al cargar. Así se evita persistir datos derivados y se mantiene el almacenamiento más chico.
 
@@ -70,6 +98,8 @@ Algunas decisiones que vale la pena destacar:
 - **Sin `eval` ni `new Function`**: todo el análisis pasa por `JSON.parse`.
 - **Parseo con debounce**: el texto se analiza 150 ms después de la última edición para no bloquear la escritura.
 - **Persistencia validada**: al leer `localStorage` se comprueba la forma de los datos; si algo está corrupto, se descarta en lugar de romper la aplicación.
+- **Vi sin recrear el editor**: el keymap de `@replit/codemirror-vim` vive en un `Compartment`, así que se activa y desactiva sin perder el cursor ni el historial.
+- **jq acotado y bajo demanda**: el subconjunto de `@elastic/micro-jq` se importa en un chunk aparte, solo cuando usás el filtro.
 - **Árbol propio**: permite controlar tipos, rutas, copiado y estilos sin sumar una dependencia pesada.
 - **Límites de rendimiento**: el árbol renderiza hasta 1000 hijos por contenedor y expande hasta 5000 nodos con “Expandir todo”.
 - **Nginx con CSP**: la build de producción se sirve con una política de contenido restrictiva y sin recursos externos.

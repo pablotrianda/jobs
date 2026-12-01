@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos | ptrianda</title>
-    <meta name="description" content="Pestañas, vista dividida, árbol con JSONPath y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
+    <meta name="description" content="Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
     <meta name="author" content="Pablo Trianda">
     <meta name="theme-color" content="#FFD84A">
     <link rel="canonical" href="https://www.ptrianda.com/blog/json-viewer">
@@ -12,10 +12,10 @@
     <meta property="og:locale" content="es_AR">
     <meta property="og:site_name" content="ptrianda">
     <meta property="og:title" content="JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos | ptrianda">
-    <meta property="og:description" content="Pestañas, vista dividida, árbol con JSONPath y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
+    <meta property="og:description" content="Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
     <meta property="og:url" content="https://www.ptrianda.com/blog/json-viewer">
-    <meta property="og:image" content="https://www.ptrianda.com/blog/img/json-viewer.png">
-    <meta property="og:image:alt" content="Captura de JSON Viewer con dos archivos abiertos en vista dividida">
+    <meta property="og:image" content="https://www.ptrianda.com/blog/img/json-viewer-jq.png">
+    <meta property="og:image:alt" content="JSON Viewer con el filtro jq activo y el indicador vi en la barra de estado">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
     <meta property="article:published_time" content="2026-11-30">
@@ -28,8 +28,8 @@
     <meta property="article:tag" content="frontend">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos | ptrianda">
-    <meta name="twitter:description" content="Pestañas, vista dividida, árbol con JSONPath y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
-    <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/json-viewer.png">
+    <meta name="twitter:description" content="Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.">
+    <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/json-viewer-jq.png">
     <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
     <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96">
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" sizes="180x180">
@@ -116,8 +116,8 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
         <a href="/blog" class="back">← Blog</a>
         <p class="eyebrow">30 de noviembre de 2026</p>
         <h1>JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos</h1>
-        <p class="lead">Pestañas, vista dividida, árbol con JSONPath y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.</p>
-        <img class="cover" src="/blog/img/json-viewer.png" alt="Captura de JSON Viewer con dos archivos abiertos en vista dividida" width="1200" height="675">
+        <p class="lead">Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.</p>
+        <img class="cover" src="/blog/img/json-viewer-jq.png" alt="JSON Viewer con el filtro jq activo y el indicador vi en la barra de estado" width="1200" height="675">
         <div class="post-body"><p>Pegar un JSON en un visor online es cómodo hasta que el JSON tiene datos de un cliente, una respuesta de API con tokens o un log de producción.</p>
 <p>En ese momento aparece la pregunta incómoda: ¿a dónde se está subiendo esto?</p>
 <p>Muchos visores populares procesan el contenido en un backend, cargan trackers o limitan el tamaño en el plan gratis. Aunque prometan borrar el archivo, no hay forma de verificarlo desde el navegador.</p>
@@ -133,6 +133,24 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 <h3>Árbol navegable con JSONPath</h3>
 <p>El árbol permite recorrer objetos y arrays, expandir y contraer nodos, y ver el tipo de cada valor. Al seleccionar un nodo se muestra su ruta en formato JSONPath, por ejemplo <code>$.users[0].email</code>.</p>
 <p>Desde cada fila se puede copiar el valor, la estructura completa o la ruta. Para logs y respuestas grandes, eso ahorra bastante trabajo manual.</p>
+<h3>Filtro jq para el árbol</h3>
+<p>El árbol alcanza para explorar, pero cuando el documento tiene cientos de nodos conviene preguntar en vez de buscar a mano. Con el filtro jq se escribe una expresión y el panel muestra solo el resultado:</p>
+<ul>
+<li><code>.users[] | select(.active)</code></li>
+<li><code>[.users[].name]</code></li>
+<li><code>.users | length</code></li>
+<li><code>.users[] | select(.age &gt; 30) | {nombre: .name}</code></li>
+<li><code>keys</code></li>
+</ul>
+<p>El filtro se evalúa en el navegador con un subconjunto de jq (<code>@elastic/micro-jq</code>): acceso a campos e índices, iteración, pipes, <code>select</code>, construcción de arrays y objetos, <code>keys</code>, <code>length</code> y comparaciones. No es jq completo; si la expresión usa algo que no soporta, el panel muestra el error en lugar de fallar en silencio.</p>
+<p>El motor se carga recién cuando escribís el primer filtro, así que el resto de la aplicación no paga ese peso. El resultado se recorre y se copia como cualquier otro nodo, con su propia ruta.</p>
+<h3>Modo vi, si venís de Vim</h3>
+<p>El editor puede usar los atajos de Vim: <code>h</code>, <code>j</code>, <code>k</code>, <code>l</code>, <code>dd</code>, <code>ciw</code> y el resto del keymap de CodeMirror Vim. Al activarlo aparece un indicador <code>vi</code> en la barra de estado.</p>
+<p>Es una capa de teclado sobre el mismo editor: no cambia cómo se guarda ni cómo se valida el documento.</p>
+<h3>Configuración discreta</h3>
+<p>El engranaje del encabezado abre dos opciones: <strong>Modo vi</strong> y <strong>Filtro jq</strong>.</p>
+<p>Las dos vienen apagadas. Hasta que las activás, la aplicación se comporta como antes. La elección se guarda con el resto del espacio de trabajo, así que sobrevive a la recarga y vale para todas las pestañas y paneles.</p>
+<p><img src="/blog/img/json-viewer-settings.png" alt="Configuración de JSON Viewer con las opciones de modo vi y filtro jq"></p>
 <h3>Pestañas independientes</h3>
 <p>Cada pestaña conserva su propio texto, resultado del parser y nodo seleccionado. Se pueden crear, renombrar y cerrar sin perder el contenido de las demás.</p>
 <p>Esto sirve para tener varios payloads abiertos al mismo tiempo sin mezclarlos.</p>
@@ -140,7 +158,7 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 <p>La vista dividida muestra dos archivos en la misma pantalla, cada uno con su editor y su árbol. Es útil para comparar una request con una response, un JSON viejo con uno nuevo o dos configuraciones parecidas.</p>
 <p>Cada panel tiene su propio selector de archivo. Si elegís en un panel el archivo que ya está en el otro, los paneles se intercambian para no duplicar el documento.</p>
 <h3>Persistencia local</h3>
-<p>Las pestañas, los nombres, la selección y el estado de la vista dividida se guardan en <code>localStorage</code>. Al recargar la página, el espacio de trabajo sigue como lo dejaste.</p>
+<p>Las pestañas, los nombres, la selección, el estado de la vista dividida y las opciones de configuración se guardan en <code>localStorage</code>. Al recargar la página, el espacio de trabajo sigue como lo dejaste.</p>
 <p>El resultado del parser no se guarda: se recalcula al cargar. Así se evita persistir datos derivados y se mantiene el almacenamiento más chico.</p>
 <h3>Atajos y diseño responsive</h3>
 <p>Además del formateo, hay atajos para limpiar el editor y copiar el JSON completo. En pantallas chicas los paneles se apilan y la vista dividida se oculta para priorizar el archivo activo.</p>
@@ -152,6 +170,8 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
 <li><strong>Sin <code>eval</code> ni <code>new Function</code></strong>: todo el análisis pasa por <code>JSON.parse</code>.</li>
 <li><strong>Parseo con debounce</strong>: el texto se analiza 150 ms después de la última edición para no bloquear la escritura.</li>
 <li><strong>Persistencia validada</strong>: al leer <code>localStorage</code> se comprueba la forma de los datos; si algo está corrupto, se descarta en lugar de romper la aplicación.</li>
+<li><strong>Vi sin recrear el editor</strong>: el keymap de <code>@replit/codemirror-vim</code> vive en un <code>Compartment</code>, así que se activa y desactiva sin perder el cursor ni el historial.</li>
+<li><strong>jq acotado y bajo demanda</strong>: el subconjunto de <code>@elastic/micro-jq</code> se importa en un chunk aparte, solo cuando usás el filtro.</li>
 <li><strong>Árbol propio</strong>: permite controlar tipos, rutas, copiado y estilos sin sumar una dependencia pesada.</li>
 <li><strong>Límites de rendimiento</strong>: el árbol renderiza hasta 1000 hijos por contenedor y expande hasta 5000 nodos con “Expandir todo”.</li>
 <li><strong>Nginx con CSP</strong>: la build de producción se sirve con una política de contenido restrictiva y sin recursos externos.</li>
@@ -194,6 +214,6 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos","description":"Pestañas, vista dividida, árbol con JSONPath y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.","image":["https://www.ptrianda.com/blog/img/json-viewer.png"],"datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/json-viewer"},"keywords":"json, herramientas, privacidad, react, typescript, frontend"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JSON Viewer: un editor local para trabajar con JSON sin regalar tus datos","description":"Pestañas, vista dividida, filtro jq, modo vi y persistencia en el navegador. Las ventajas de json.ptrianda.com frente a los visores que suben tu JSON a un servidor.","image":["https://www.ptrianda.com/blog/img/json-viewer-jq.png"],"datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/json-viewer"},"keywords":"json, herramientas, privacidad, react, typescript, frontend"}</script>
   </body>
 </html>
