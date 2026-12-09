@@ -2,8 +2,8 @@
 title: "Le di a un agente de IA acceso a mi servidor. Solo para mirar."
 description: "Cómo armé un harness de solo lectura para mantener mi servidor con un agente de IA: inventario generado, chequeo de salud y permisos que le impiden tocar nada."
 date: "2026-12-08"
-image: "/blog/img/infra-home-lab.jpg"
-imageAlt: "Mini PC con servidores seguros"
+image: "/blog/img/harness-solo-lectura-servidor.jpg"
+imageAlt: "Un ojo digital escanea un servidor con el cartel de solo lectura"
 tags: "homelab, devops, ia, agentes, selfhosted"
 ---
 

@@ -14,8 +14,8 @@
     <meta property="og:title" content="Le di a un agente de IA acceso a mi servidor. Solo para mirar. | ptrianda">
     <meta property="og:description" content="Cómo armé un harness de solo lectura para mantener mi servidor con un agente de IA: inventario generado, chequeo de salud y permisos que le impiden tocar nada.">
     <meta property="og:url" content="https://www.ptrianda.com/blog/harness-solo-lectura-servidor">
-    <meta property="og:image" content="https://www.ptrianda.com/blog/img/infra-home-lab.jpg">
-    <meta property="og:image:alt" content="Mini PC con servidores seguros">
+    <meta property="og:image" content="https://www.ptrianda.com/blog/img/harness-solo-lectura-servidor.jpg">
+    <meta property="og:image:alt" content="Un ojo digital escanea un servidor con el cartel de solo lectura">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
     <meta property="article:published_time" content="2026-12-08">
@@ -28,7 +28,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Le di a un agente de IA acceso a mi servidor. Solo para mirar. | ptrianda">
     <meta name="twitter:description" content="Cómo armé un harness de solo lectura para mantener mi servidor con un agente de IA: inventario generado, chequeo de salud y permisos que le impiden tocar nada.">
-    <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/infra-home-lab.jpg">
+    <meta name="twitter:image" content="https://www.ptrianda.com/blog/img/harness-solo-lectura-servidor.jpg">
     <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
     <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96">
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" sizes="180x180">
@@ -116,7 +116,7 @@ h1{font-size:clamp(2.2rem,5vw,3.75rem);margin:0 0 20px;max-width:22ch}
         <p class="eyebrow">8 de diciembre de 2026</p>
         <h1>Le di a un agente de IA acceso a mi servidor. Solo para mirar.</h1>
         <p class="lead">Cómo armé un harness de solo lectura para mantener mi servidor con un agente de IA: inventario generado, chequeo de salud y permisos que le impiden tocar nada.</p>
-        <img class="cover" src="/blog/img/infra-home-lab.jpg" alt="Mini PC con servidores seguros" width="1200" height="675">
+        <img class="cover" src="/blog/img/harness-solo-lectura-servidor.jpg" alt="Un ojo digital escanea un servidor con el cartel de solo lectura" width="1200" height="675">
         <div class="post-body"><p>Hace unos días conté <a href="/blog/infra-home-lab">cómo está armado mi homelab</a>. Lo que no conté es que el mapa de ese servidor vivía en mi cabeza.</p>
 <p>Me di cuenta instalando una herramienta de prueba. Quedó publicada con un error 502 y la causa no estaba en ningún documento: el túnel le hablaba en HTTPS a un servicio que respondía en HTTP. Se encontró leyendo el log del túnel. La herramienta la saqué a los veinte minutos, pero el problema de fondo seguía ahí: para saber qué corre en mi servidor había que entrar a mirar.</p>
 <p>Así que armé un harness. Es un repo con reglas y herramientas para que un agente de IA (en mi caso Claude Code) me ayude a mantener el servidor.</p>
@@ -183,6 +183,6 @@ Resultado: sin FAIL
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Le di a un agente de IA acceso a mi servidor. Solo para mirar.","description":"Cómo armé un harness de solo lectura para mantener mi servidor con un agente de IA: inventario generado, chequeo de salud y permisos que le impiden tocar nada.","image":["https://www.ptrianda.com/blog/img/infra-home-lab.jpg"],"datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/harness-solo-lectura-servidor"},"keywords":"homelab, devops, ia, agentes, selfhosted"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Le di a un agente de IA acceso a mi servidor. Solo para mirar.","description":"Cómo armé un harness de solo lectura para mantener mi servidor con un agente de IA: inventario generado, chequeo de salud y permisos que le impiden tocar nada.","image":["https://www.ptrianda.com/blog/img/harness-solo-lectura-servidor.jpg"],"datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Pablo Trianda","url":"https://www.ptrianda.com"},"publisher":{"@type":"Organization","name":"ptrianda","url":"https://www.ptrianda.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ptrianda.com/blog/harness-solo-lectura-servidor"},"keywords":"homelab, devops, ia, agentes, selfhosted"}</script>
   </body>
 </html>
